@@ -151,10 +151,10 @@ app.post('/transcribe', upload.single('file'), async (req, res) => {
 
     // Varsayılan speaker isimleri
     const defaultSpeakerNames = {
-      'A': speakerNames[0] || 'Konuşmacı A 👤',
-      'B': speakerNames[1] || 'Konuşmacı B 👤',
-      'C': speakerNames[2] || 'Konuşmacı C 👤',
-      'D': speakerNames[3] || 'Konuşmacı D 👤'
+      'A': speakerNames[0] || 'Konuşmacı A ',
+      'B': speakerNames[1] || 'Konuşmacı B ',
+      'C': speakerNames[2] || 'Konuşmacı C ',
+      'D': speakerNames[3] || 'Konuşmacı D '
     };
 
     console.log(`\n${'='.repeat(60)}`);
