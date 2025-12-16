@@ -5,12 +5,22 @@ const FormData = require('form-data');
 const SERVER_URL = process.env.SERVER_URL || 'http://localhost:3000';
 const TEST_FILE = process.env.TEST_FILE || './deneme.mp3';
 
+// Test parametreleri
+const LANGUAGE_CODE = process.env.LANGUAGE || 'tr'; // tr, en, en_us, de, fr, es, vb.
+const SPEAKERS_EXPECTED = parseInt(process.env.SPEAKERS || 2);
+const SPEAKER_NAMES = process.env.SPEAKER_NAMES
+  ? process.env.SPEAKER_NAMES.split(',')
+  : ['Melisa 👩', 'Sude 👱‍♀️'];
+
 async function testTranscription() {
   console.log('\n' + '='.repeat(60));
   console.log('🧪 TRANSKRIPSIYON TEST CLIENT');
   console.log('='.repeat(60));
   console.log(`📍 Server: ${SERVER_URL}`);
   console.log(`📁 Test Dosyası: ${TEST_FILE}`);
+  console.log(`🌍 Dil: ${LANGUAGE_CODE}`);
+  console.log(`👥 Konuşmacı Sayısı: ${SPEAKERS_EXPECTED}`);
+  console.log(`🏷️  İsimler: ${SPEAKER_NAMES.join(', ')}`);
   console.log('='.repeat(60) + '\n');
 
   try {
@@ -35,6 +45,11 @@ async function testTranscription() {
     // Form data hazırla
     const form = new FormData();
     form.append('file', fs.createReadStream(TEST_FILE));
+
+    // Parametreleri ekle
+    form.append('language_code', LANGUAGE_CODE);
+    form.append('speakers_expected', SPEAKERS_EXPECTED);
+    form.append('speaker_names', JSON.stringify(SPEAKER_NAMES));
 
     console.log('📤 Dosya gönderiliyor...\n');
 
@@ -64,6 +79,8 @@ async function testTranscription() {
       console.log(`📝 Kelime Sayısı: ${meta.wordCount}`);
       console.log(`🎭 Konuşma Sayısı: ${meta.utteranceCount}`);
       console.log(`🔊 Güven Skoru: ${(meta.confidence * 100).toFixed(1)}%`);
+      console.log(`🌍 Dil: ${meta.languageCode}`);
+      console.log(`👥 Konuşmacı: ${meta.speakersExpected}`);
     }
 
     console.log('='.repeat(60));
