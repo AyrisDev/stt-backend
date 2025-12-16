@@ -1,0 +1,15 @@
+# Coolify Deployment Configuration
+# This file is read by Coolify for automatic deployment
+
+# Build settings
+BUILD_COMMAND=docker compose build
+START_COMMAND=docker compose up -d
+
+# Port mapping
+PORT=3000
+
+# Health check endpoint
+HEALTHCHECK_PATH=/health
+
+# Auto-deploy on git push
+AUTO_DEPLOY=true
